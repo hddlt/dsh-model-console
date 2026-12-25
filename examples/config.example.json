@@ -1,0 +1,57 @@
+{
+  "idleUnloadMs": 900000,
+  "adoptPollMs": 60000,
+  "readyPollMs": 1500,
+  "services": {
+    "llama": {
+      "label": "llama.cpp (WSL)",
+      "endpoint": "127.0.0.1:8091",
+      "probe": "http://127.0.0.1:8091/health",
+      "readyBudgetMs": 180000,
+      "start": {
+        "command": "wsl.exe",
+        "args": ["-d", "Ubuntu", "bash", "-lc", "exec bash ~/start-llama.sh"]
+      },
+      "stop": {
+        "command": "wsl.exe",
+        "args": ["-d", "Ubuntu", "bash", "-lc", "pkill -f llama-server; true"]
+      }
+    },
+    "comfyui": {
+      "label": "ComfyUI",
+      "endpoint": "127.0.0.1:8188",
+      "probe": "http://127.0.0.1:8188/system_stats",
+      "readyBudgetMs": 180000,
+      "queue": { "url": "http://127.0.0.1:8188/queue", "pollMs": 30000 },
+      "start": {
+        "command": "wsl.exe",
+        "args": ["-d", "Ubuntu", "bash", "-lc", "cd ~/ComfyUI && exec ~/comfy-venv/bin/python main.py --listen 0.0.0.0 --port 8188"]
+      },
+      "stop": {
+        "command": "wsl.exe",
+        "args": ["-d", "Ubuntu", "bash", "-lc", "pkill -f main.py; true"]
+      }
+    }
+  },
+  "models": [
+    {
+      "id": "llama-27b",
+      "label": "Local LLM 27B",
+      "service": "llama",
+      "kind": "process",
+      "providers": ["local-llama27b"],
+      "note": "WSL llama.cpp · :8091"
+    },
+    {
+      "id": "image-model",
+      "label": "Image model",
+      "service": "comfyui",
+      "kind": "logical",
+      "note": "ComfyUI 常驻 · 出图",
+      "args": {
+        "unet": "your-unet.safetensors",
+        "vae": "your-vae.safetensors"
+      }
+    }
+  ]
+}

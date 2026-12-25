@@ -1,0 +1,15 @@
+# dsh-model-console bundle patch: mount the addon as one composition row.
+# Bundle layers insert rows over the shared root, so the row goes under an
+# `insert` key (a plain row would only patch an existing entry).
+#
+# The plugin is configuration-driven. Put its settings either in `config:`
+# below (inline) or in $DSH_HOME/model-console/config.json — the two are
+# merged, inline keys win. See examples/config.example.json for a full example:
+#   services: probe / start / stop, optional `queue` watchdog, readyBudgetMs
+#   models:   id, label, service, kind (process | logical), providers?, args?
+#
+# With no configuration the section is empty; nothing is started or stopped.
+
+- insert:
+    - id: dsh-model-console
+      name: dsh-model-console

@@ -1,0 +1,61 @@
+{
+  "name": "dsh-model-console",
+  "version": "0.4.0",
+  "private": false,
+  "description": "Adds a local-models section to DSH settings: one switch per local model service, cold start on first use, and idle unload (LLM services via the llm/stream hook, queue services such as ComfyUI via a /queue watchdog and /model-console/ensure).",
+  "author": "hddlt",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hddlt/dsh-model-console.git"
+  },
+  "homepage": "https://github.com/hddlt/dsh-model-console#readme",
+  "bugs": {
+    "url": "https://github.com/hddlt/dsh-model-console/issues"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "local-model",
+    "comfyui",
+    "llama-cpp"
+  ],
+  "type": "module",
+  "main": "lib/index.js",
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0"
+  },
+  "scripts": {
+    "check": "node --input-type=module -e \"await import('./lib/index.js'); console.log('index ok')\"",
+    "test": "node --test test/model-console.test.mjs"
+  },
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "default": "./lib/client.js"
+    },
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "examples",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-runtime",
+        "@deepseek-ai/dsh-client-ui-settings"
+      ]
+    }
+  }
+}
